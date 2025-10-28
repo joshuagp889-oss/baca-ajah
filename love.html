@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>❤️</title>
+  <link rel="stylesheet" href="love.css">
+</head>
+<style>
+  body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+    }
+
+    #heart {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Teks di tengah layar (tengah love) */
+    #loveText {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 48px;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      text-shadow: 0 0 15px rgba(255, 0, 255, 0.8);
+      animation: glow 2s infinite alternate;
+      pointer-events: none; /* supaya tidak mengganggu klik untuk play musik */
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff1a75; }
+      to { text-shadow: 0 0 20px #ff99cc, 0 0 30px #ff66b2; }
+    }
+  </style>
+</style>
+<body>
+  <canvas id="heart"></canvas>
+   <div id="loveText">semoga kamu sehat sehat selalu semangat yah asya❤️</div>
+  <audio id="backgroundMusic" loop>
+    <source src="buat kamu.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  <script>
+    function setupMusic() {
+        const music = document.getElementById('backgroundMusic');
+        
+        const isMusicPlaying = localStorage.getItem('musicPlaying') === 'true';
+        const musicCurrentTime = localStorage.getItem('musicCurrentTime') || 0;
+
+        if (isMusicPlaying) {
+            music.currentTime = parseFloat(musicCurrentTime);
+        }
+
+        music.addEventListener('play', () => {
+            localStorage.setItem('musicPlaying', 'true');
+        });
+
+        music.addEventListener('pause', () => {
+            localStorage.setItem('musicPlaying', 'false');
+        });
+
+        setInterval(() => {
+            localStorage.setItem('musicCurrentTime', music.currentTime);
+        }, 1000);
+
+        document.addEventListener('click', function startMusic() {
+            music.play().catch(error => {
+                console.log('Autoplay prevented', error);
+            });
+            document.removeEventListener('click', startMusic);
+        });
+    }
+
+        document.addEventListener('DOMContentLoaded', setupMusic);
+</script>
+  </script>
+  <script src="love.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
